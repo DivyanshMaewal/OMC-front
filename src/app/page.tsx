@@ -33,10 +33,12 @@ export default function OMCDocIntel() {
     }
   }, [messages, isChatting]);
 
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+
   // Fetch document count on mount and after ingestion
   const fetchDocCount = async () => {
     try {
-      const res = await fetch("http://localhost:8000/status");
+      const res = await fetch(`${BACKEND_URL}/status`);
       if (res.ok) {
         const data = await res.json();
         setDocCount(data.document_count || 0);
@@ -62,7 +64,7 @@ export default function OMCDocIntel() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://localhost:8000/ingest", {
+      const response = await fetch(`${BACKEND_URL}/ingest`, {
         method: "POST",
         body: formData,
       });
@@ -99,7 +101,7 @@ export default function OMCDocIntel() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/chat?query=${encodeURIComponent(text)}`,
+        `${BACKEND_URL}/chat?query=${encodeURIComponent(text)}`,
         {
           method: "POST",
         }
