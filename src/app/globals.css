@@ -3,6 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --omc-navy: #0c1a3a;
+  --omc-navy-light: #132247;
+  --omc-navy-dark: #060e1f;
+  --omc-gold: #c8a55a;
+  --omc-gold-light: #e8d5a0;
+  --omc-gold-dim: #a68940;
+  --omc-surface: #101e3a;
+  --omc-border: rgba(200, 165, 90, 0.12);
 }
 
 @theme inline {
@@ -14,8 +22,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #060e1f;
+    --foreground: #e8e0d0;
   }
 }
 
@@ -23,4 +31,22 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar for the OMC theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--omc-navy-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--omc-gold-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--omc-gold);
 }
